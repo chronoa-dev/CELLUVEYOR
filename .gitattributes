@@ -1,0 +1,7 @@
+# Mark third-party STM32 HAL/CMSIS drivers as vendored so GitHub language stats reflect project code
+firmware/drivers/** linguist-vendored
+*.bin binary
+*.elf binary
+*.hex text
+*.png binary
+*.ico binary

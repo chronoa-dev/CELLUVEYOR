@@ -1,0 +1,68 @@
+name: CELLUVEYOR CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  firmware-and-c-tests:
+    name: Firmware Cross-Compile & C Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ARM-GCC & host GCC toolchains
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc gcc-arm-none-eabi binutils-arm-none-eabi make
+
+      - name: Run host-side C unit tests
+        run: |
+          make -C firmware/tests clean
+          make -C firmware/tests test
+
+      - name: Build STM32 Master firmware
+        run: |
+          make -C firmware/master clean
+          make -C firmware/master -j4 all
+
+      - name: Build all 10 STM32 Slave node binaries (IDs 1..10)
+        run: |
+          make -C firmware/slave clean
+          make -C firmware/slave all-nodes
+
+  dotnet-core-tests:
+    name: .NET 8 Core Build & xUnit Tests (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Test Celluveyor.Core.Tests
+        run: dotnet test software/tests/Celluveyor.Core.Tests/Celluveyor.Core.Tests.csproj -c Release --verbosity normal
+
+  dotnet-windows-desktop:
+    name: .NET 8 Full Solution Build (Windows)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build full Windows solution
+        run: dotnet build software/Celluveyor.sln -c Release
+
+      - name: Run xUnit tests
+        run: dotnet test software/Celluveyor.sln -c Release --no-build --verbosity normal

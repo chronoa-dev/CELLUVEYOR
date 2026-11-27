@@ -1,0 +1,57 @@
+# ==============================================================================
+# CELLUVEYOR Repository .gitignore
+# ==============================================================================
+
+# Embedded C / STM32 / ARM-GCC / Keil MDK-ARM
+**/build/
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.crf
+*.axf
+*.dep
+*.lnp
+*.sct
+*.htm
+*.iex
+*.build_log.htm
+*.uvoptx
+*.uvguix.*
+*.bak
+RTE/
+DebugConfig/
+
+# .NET / C# / Visual Studio
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+packages/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Runtime Logs & Generated Reports
+logs/
+*.log
+*.xlsx
+original_image.jpg
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

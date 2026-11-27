@@ -1,0 +1,31 @@
+{
+  "reportTitle": "CELLUVEYOR - Omnidirectional Sorting System Production Log",
+  "logDirectory": "logs",
+  "logIntervalMs": 5000,
+  "defaultBaudRate": 115200,
+  "cameraIndex": 0,
+  "resolutionIndex": 1,
+  "cropX": 576,
+  "cropY": 139,
+  "cropWidth": 720,
+  "cropHeight": 862,
+  "cellMatchRadiusPx": 25,
+  "maxTestVelocityRpm": 170,
+  "cellCentersPx": [
+    { "x": 100, "y": 373 },
+    { "x": 198, "y": 373 },
+    { "x": 303, "y": 373 },
+    { "x": 149, "y": 283 },
+    { "x": 254, "y": 283 },
+    { "x": 99,  "y": 196 },
+    { "x": 204, "y": 196 },
+    { "x": 309, "y": 196 },
+    { "x": 150, "y": 111 },
+    { "x": 250, "y": 111 }
+  ],
+  "sortingRules": [
+    { "categoryName": "Type 1", "qrMatchText": "Type 1", "destinationCellId": 9 },
+    { "categoryName": "Type 2", "qrMatchText": "Type 2", "destinationCellId": 8 },
+    { "categoryName": "Type 3", "qrMatchText": "Type 3", "destinationCellId": 6 }
+  ]
+}
