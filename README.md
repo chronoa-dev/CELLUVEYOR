@@ -8,7 +8,7 @@
 
 > **Distributed 3-tier mechatronics platform** consisting of **10 modular hexagonal omnidirectional conveyor cells** (30 DC gearmotors with quadrature encoders, 11 STM32F103C8T6 microcontrollers networked over a 500 kbps CAN bus, and an overhead computer-vision + QR-sorting desktop HMI in C# .NET 8).
 
-**[Watch Real Hardware Demo Video (YouTube)]()**
+**[Watch Real Hardware Demo Video (YouTube)](https://youtu.be/qK8ft3x43Fk?si=hP8MCwcm6vaR8SDM)**
 
 <p align="center">
   <img src="docs/assets/hardware_prototype.png" alt="CELLUVEYOR 10-Cell Hardware Prototype" width="46%" />
